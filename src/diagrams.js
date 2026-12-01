@@ -33,48 +33,48 @@ const flow = () => '<div class="flow-line"><span></span><i></i><i></i><i></i></d
 function overview(index) {
   return `<div class="overview-viz">
     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-    <div class="core"><span class="core-icon">${icon('database')}</span><strong>SQL</strong><small>CONTEXT BEFORE CONCLUSIONS</small></div>
+    <div class="core"><span class="core-icon">${icon('database')}</span><strong>SQL</strong><small>YOUR ENCRYPTION ACTION PLAN</small></div>
     <div class="orbit-label orbit-top">${icon('network')}<strong>In transit</strong><span>TLS connections</span></div>
     <div class="orbit-label orbit-left">${icon('database')}<strong>At rest</strong><span>TDE &amp; backups</span></div>
     <div class="orbit-label orbit-right">${icon('lock')}<strong>In columns</strong><span>Always Encrypted</span></div>
-    <div class="overview-verdict">${icon(index === 1 ? 'route' : 'shield')}<span>${['Different layers. Different threat models.', 'No single CBC-off switch.', 'Keep protection. Reduce real risk.'][index]}</span></div>
+    <div class="overview-verdict">${icon(index === 1 ? 'route' : 'shield')}<span>${['Record the service and encryption feature.', 'Use modern TLS. Keep TDE.', 'Test before production.'][index]}</span></div>
   </div>`;
 }
 
 function layers(index) {
   const labels = [
-    ['network', 'TLS', 'Client to server', 'CBC avoidable on connection'],
+    ['network', 'TLS', 'Client to server', 'Check the selected cipher'],
     ['database', 'Azure SQL TDE', 'Database files & backups', 'No documented GCM switch'],
     ['server', 'SQL Server TDE', 'Native database encryption', 'AES_256 is not a mode switch'],
     ['lock', 'Always Encrypted', 'Selected column values', 'CBC + HMAC authentication'],
-    ['code', 'Application', 'Encrypt before SQL', 'GCM possible for selected fields']
+    ['code', 'Application', 'Encrypt before SQL', 'Review the code and library']
   ];
   return `<div class="layers-viz"><div class="mini-client">${icon('code')}<span>YOUR APPLICATION</span></div>
     ${flow()}<div class="layer-stack">${labels.map(([symbol, title, subtitle, status], i) =>
       `<div class="layer-band ${index === i ? 'is-selected' : ''}"><span class="band-number">0${i + 1}</span>${icon(symbol)}<div><strong>${title}</strong><small>${subtitle}</small></div><span class="band-status">${status}</span></div>`).join('')}</div>
-    <p class="viz-footnote">Connection policy &ne; database mode &ne; column construction</p></div>`;
+    <p class="viz-footnote">Connections, files and columns need separate encryption checks.</p></div>`;
 }
 
 function oracle(index) {
   const authenticated = index === 1;
   return `<div class="oracle-viz">
-    <div class="viz-topline"><span class="pill ${authenticated ? 'positive' : ''}">${authenticated ? 'AUTHENTICATED CONSTRUCTION' : index === 2 ? 'ASSESS THE PATH' : 'ILLUSTRATIVE FAILURE MODE'}</span></div>
-    <div class="cipher-message"><span class="cipher-label">CIPHERTEXT</span><div class="cipher-blocks"><span>7A</span><span>2F</span><span class="${authenticated ? 'rejected' : 'tampered'}">9C</span><span>41</span><span>D8</span></div><small>A modified block</small></div>
+    <div class="viz-topline"><span class="pill ${authenticated ? 'positive' : ''}">${authenticated ? 'CHECK BEFORE DECRYPTION' : index === 2 ? 'CHECK THE INPUT AND RESPONSE' : 'HOW UNSAFE DECRYPTION CAN LEAK DATA'}</span></div>
+    <div class="cipher-message"><span class="cipher-label">ENCRYPTED DATA</span><div class="cipher-blocks"><span>7A</span><span>2F</span><span class="${authenticated ? 'rejected' : 'tampered'}">9C</span><span>41</span><span>D8</span></div><small>An attacker changes a block</small></div>
     ${flow()}
-    <div class="auth-gate ${authenticated ? 'is-active' : ''}">${icon(authenticated ? 'shield' : 'search')}<div><strong>${authenticated ? 'Verify MAC first' : index === 2 ? 'Can an attacker reach this?' : 'No integrity check'}</strong><small>${authenticated ? 'Tampered message rejected' : index === 2 ? 'Can they observe different outcomes?' : 'Modified data reaches decryption'}</small></div><span class="gate-result">${authenticated ? 'STOP' : '?'}</span></div>
-    <div class="decryptor ${authenticated ? 'is-blocked' : ''}">${icon('lock')}<div><strong>CBC decryptor</strong><small>${authenticated ? 'Not reached for invalid MAC' : 'Padding processing'}</small></div></div>
-    <div class="feedback ${authenticated ? 'safe-feedback' : ''}">${icon(authenticated ? 'check' : 'activity')}<span>${authenticated ? 'No padding feedback from rejected tampering' : index === 2 ? 'Evidence of reachability and feedback is required' : 'Different errors / timing can become an oracle'}</span></div>
-    <p class="viz-footnote">Conceptual explanation, not a claim that SQL TDE exposes this oracle.</p>
+    <div class="auth-gate ${authenticated ? 'is-active' : ''}">${icon(authenticated ? 'shield' : 'search')}<div><strong>${authenticated ? 'Check for changes first' : index === 2 ? 'Can an attacker submit this?' : 'No check against changes'}</strong><small>${authenticated ? 'Reject the invalid MAC' : index === 2 ? 'Can they observe different results?' : 'Changed data reaches decryption'}</small></div><span class="gate-result">${authenticated ? 'STOP' : '?'}</span></div>
+    <div class="decryptor ${authenticated ? 'is-blocked' : ''}">${icon('lock')}<div><strong>CBC decryption</strong><small>${authenticated ? 'Not reached for an invalid MAC' : 'The code checks padding'}</small></div></div>
+    <div class="feedback ${authenticated ? 'safe-feedback' : ''}">${icon(authenticated ? 'check' : 'activity')}<span>${authenticated ? 'Rejected messages do not reach the padding check' : index === 2 ? 'The report must show the input and the revealing response' : 'Different errors or timings can disclose data'}</span></div>
+    <p class="viz-footnote">This explains the risk. It does not show that SQL TDE has this flaw.</p>
   </div>`;
 }
 
 function controls(index) {
   const items = [
     ['network', 'Connection policy', 'Modern TLS + certificate validation', 'Protects the network path'],
-    ['key', 'Key governance', 'Access, rotation, HSM, recovery', 'Protects key custody'],
-    ['lock', 'Column protection', 'Authenticated encryption + key separation', 'Protects selected plaintext']
+    ['key', 'Key access', 'Permissions, rotation and recovery', 'Limits who can use keys'],
+    ['lock', 'Column encryption', 'Separate keys from database access', 'Limits who can read values']
   ];
-  return `<div class="controls-viz"><div class="control-target">${icon('shield')}<strong>A stronger SQL posture</strong><small>Each control has a purpose</small></div>
+  return `<div class="controls-viz"><div class="control-target">${icon('shield')}<strong>Three changes to check</strong><small>Keep a test result for each</small></div>
     <div class="control-branches">${items.map(([symbol, title, subtitle, benefit], i) =>
       `<div class="control-branch ${i === index ? 'is-selected' : ''}">${flow()}${tile(symbol, title, subtitle)}<p>${benefit}</p></div>`).join('')}</div>
     <div class="boundary-note">${icon('search')}<span>${['Strict encryption does not guarantee TLS 1.3.', 'An HSM does not change CBC into GCM.', 'TDE alone does not exclude database administrators.'][index]}</span></div></div>`;
@@ -82,24 +82,24 @@ function controls(index) {
 
 function defence(index) {
   const items = [
-    ['network', '01', 'Network', 'Reduce reachability'],
-    ['people', '02', 'Identity', 'Constrain permissions'],
-    ['activity', '03', 'Operations', 'Prevent, detect, recover']
+    ['network', '01', 'Network', 'Block unwanted connections'],
+    ['people', '02', 'Identity', 'Limit what each account can do'],
+    ['activity', '03', 'Operations', 'Check alerts, updates and backups']
   ];
-  return `<div class="defence-viz"><div class="defence-top">${icon('database')}<strong>Your SQL data</strong><small>Layered, independent controls</small></div>
+  return `<div class="defence-viz"><div class="defence-top">${icon('database')}<strong>Your SQL data</strong><small>Use all three checks</small></div>
     <div class="defence-stack">${items.map(([symbol, number, title, subtitle], i) =>
       `<div class="defence-layer ${i === index ? 'is-selected' : ''}"><span>${number}</span>${icon(symbol)}<div><strong>${title}</strong><small>${subtitle}</small></div>${icon('check')}</div>`).join('')}</div>
-    <div class="boundary-note">${icon('shield')}<span>Defence in depth complements a cryptographic fix.<br>It does not replace one.</span></div></div>`;
+    <div class="boundary-note">${icon('shield')}<span>Access controls reduce exposure.<br>Fix unsafe encryption code as well.</span></div></div>`;
 }
 
 function guidance(index) {
   return `<div class="guidance-viz"><div class="guidance-document"><div class="document-top">${icon(index === 1 ? 'scale' : 'document')}<span>PUBLIC GUIDANCE</span><span class="document-seal">UK</span></div>
-    <p class="document-label">${['NCSC / TLS PROFILES', 'GOV.UK / SERVICE MANUAL', 'CUSTOMER / RISK DECISION'][index]}</p>
-    <h3>${['Prefer AES-GCM.<br>Allow limited compatibility.', 'Controls proportionate<br>to the risk.', 'Protect the system.<br>Document the evidence.'][index]}</h3>
-    <div class="policy-line"><span>${icon('check')}</span><div><strong>${['Modern TLS profiles', 'Identify the threat', 'Modernise transport'][index]}</strong><small>${['The preferred direction', 'Assess likelihood and impact', 'Verify the negotiated result'][index]}</small></div></div>
-    <div class="policy-line"><span>${icon(index === 0 ? 'route' : 'shield')}</span><div><strong>${['TLS 1.2 CBC compatibility', 'Check the applicable clause', 'Retain meaningful encryption'][index]}</strong><small>${['When AES-GCM is not supported', 'Contracts and local rules may be stricter', 'TDE + appropriate column protection'][index]}</small></div></div>
-    <div class="document-bottom">${['Not a blanket approval of SQL TDE.', 'OFFICIAL guidance; specialist advice for higher classifications.', 'Specific controls. Accountable risk owner. Periodic review.'][index]}</div></div>
-    <div class="guidance-verdict">${icon('scale')}<span>Not &ldquo;remove CBC at any cost&rdquo;.<br><strong>Apply the policy to the actual risk.</strong></span></div></div>`;
+    <p class="document-label">${['NCSC / TLS PROFILES', 'GOV.UK / SERVICE MANUAL', 'YOUR / DECISION RECORD'][index]}</p>
+    <h3>${['Prefer AES-GCM.<br>Record any exception.', 'Match the controls<br>to your risk.', 'Keep TDE.<br>Improve TLS.'][index]}</h3>
+    <div class="policy-line"><span>${icon('check')}</span><div><strong>${['Modern TLS profiles', 'Record the risk', 'Check each connection'][index]}</strong><small>${['Use GCM where supported', 'State who can do what to the data', 'Keep the selected TLS version and cipher'][index]}</small></div></div>
+    <div class="policy-line"><span>${icon(index === 0 ? 'route' : 'shield')}</span><div><strong>${['TLS 1.2 CBC compatibility', 'Check the exact clause', 'Keep database encryption on'][index]}</strong><small>${['When AES-GCM is not supported', 'Contracts and local rules may be stricter', 'Test TDE, key recovery and access'][index]}</small></div></div>
+    <div class="document-bottom">${['This TLS profile does not approve SQL TDE.', 'OFFICIAL data: seek specialist advice for higher classifications.', 'Test results. Approved exceptions. Review dates.'][index]}</div></div>
+    <div class="guidance-verdict">${icon('scale')}<span>No blanket CBC removal rule in this guidance.<br><strong>Check your own contract and policy.</strong></span></div></div>`;
 }
 
 export function renderDiagram(type, index) {

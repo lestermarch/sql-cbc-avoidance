@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Understand CBC encryption in SQL Server and Azure SQL. An interactive, animated guide to TLS, TDE, Always Encrypted, practical mitigations and UK government guidance.">
+    <meta name="description" content="Check and improve encryption in SQL Server and Azure SQL. Follow clear steps for TLS, TDE, key access and network security, with checks and UK guidance.">
     <meta name="theme-color" content="#ffffff">
-    <meta property="og:title" content="SQL & CBC - Context before conclusions">
-    <meta property="og:description" content="One mode. Different layers. Very different risks. A visual guide to SQL encryption and the controls that matter.">
+    <meta property="og:title" content="SQL & CBC - Your encryption action plan">
+    <meta property="og:description" content="Keep TDE. Check and improve TLS. Follow the steps, test the result and understand what UK guidance requires.">
     <meta property="og:type" content="website">
-    <title>SQL &amp; CBC - Context before conclusions</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261201-light">
-    <link rel="stylesheet" href="./styles.css?v=20261201-light">
-    <script type="module" src="./src/app.js?v=20261201-light"></script>
+    <title>SQL &amp; CBC - Your encryption action plan</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to guidance</a>
@@ -44,14 +44,15 @@
           <section class="explanations" aria-labelledby="steps-heading">
             <div class="section-label"><h2 id="steps-heading"></h2><span id="chapter-count"></span></div>
             <div class="step-list" id="step-list"></div>
+            <section class="action-panel" id="action-panel" aria-label="Actions for this step"></section>
             <p class="takeaway" id="takeaway"></p>
             <div class="evidence-row">
               <button class="text-button" id="sources-button">Sources for this step <span aria-hidden="true">&#8599;</span></button>
-              <span>Primary sources. Not a scanner score.</span>
+              <span>Product instructions and public guidance.</span>
             </div>
           </section>
         </div>
-        <p class="scope-note">SQL Server &#183; Azure SQL Database &#183; Azure SQL Managed Instance <span>Public guidance checked 1 December 2026. Features and enforcement vary by product, version and client.</span></p>
+        <p class="scope-note">SQL Server &#183; Azure SQL Database &#183; Azure SQL Managed Instance <span>Sources checked 1 December 2026. Test changes before production. Follow the instructions for your product and driver.</span></p>
       </main>
       <footer class="footer">
         <div class="footer-context">
@@ -68,11 +69,11 @@
       </footer>
     </div>
     <dialog id="reading-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-header"><div><p class="eyebrow">EVIDENCE, NOT ASSUMPTIONS</p><h2 id="dialog-title">The guidance</h2></div><button class="tool" id="close-dialog" autofocus>Close <span aria-hidden="true">&#215;</span></button></div>
+      <div class="dialog-header"><div><p class="eyebrow">STEPS, CHECKS AND SOURCES</p><h2 id="dialog-title">The guidance</h2></div><button class="tool" id="close-dialog" autofocus>Close <span aria-hidden="true">&#215;</span></button></div>
       <div class="dialog-content" id="dialog-content"></div>
     </dialog>
     <div id="print-view"></div>
     <div class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></div>
-    <noscript><div class="noscript"><h1>SQL &amp; CBC</h1><p>This interactive guide needs JavaScript. CBC presence alone does not establish a vulnerability. Prefer modern TLS, retain TDE, and assess the encryption construction and threat model.</p><p>Read the primary sources: <a href="https://learn.microsoft.com/azure/azure-sql/database/transparent-data-encryption-tde-overview">Microsoft TDE guidance</a>, <a href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-cryptography">Always Encrypted cryptography</a>, and <a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data">NCSC TLS guidance</a>.</p></div></noscript>
+    <noscript><div class="noscript"><h1>SQL &amp; CBC</h1><p>This interactive guide needs JavaScript. Keep TDE on. Check the TLS version and cipher selected by each application connection. Use TLS 1.3, or approved TLS 1.2 GCM suites where supported. Test changes before production and keep the results. The cited public UK guidance does not require removal of CBC from every SQL feature.</p><p>Read the primary sources: <a href="https://learn.microsoft.com/azure/azure-sql/database/transparent-data-encryption-tde-overview">Microsoft TDE guidance</a>, <a href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-cryptography">Always Encrypted cryptography</a>, and <a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data">NCSC TLS guidance</a>.</p></div></noscript>
   </body>
 </html>

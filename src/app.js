@@ -1,6 +1,7 @@
 import { chapters, sources, reviewed } from './content.js';
 import { flattenScenes, resolvePosition, movePosition, firstInChapter } from './navigation.js';
 import { icon, renderDiagram } from './diagrams.js';
+import { escapeHtml, renderActions } from './actions.js';
 
 const $ = id => document.getElementById(id);
 const items = flattenScenes(chapters);
@@ -13,12 +14,6 @@ let reducedMotion = preferences.get('sql-cbc-motion') === null
   ? motionPreference.matches : preferences.get('sql-cbc-motion') === 'reduce';
 let position = resolvePosition(items, location.hash);
 let lastChapter = -1;
-
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
-}
 
 function syncMotion() {
   document.documentElement.dataset.motion = reducedMotion ? 'reduce' : 'full';
@@ -48,6 +43,7 @@ function render() {
       <span class="step-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
     </button>`
   ).join('');
+  $('action-panel').innerHTML = renderActions(scene);
   $('diagram').innerHTML = renderDiagram(chapter.diagram, sceneIndex);
   $('visual-caption').textContent = scene.caption;
   $('takeaway').innerHTML = `<span aria-hidden="true">&#8594;</span> ${escapeHtml(scene.takeaway)}`;
@@ -92,18 +88,18 @@ function sourceList(ids) {
 }
 
 function guideMarkup() {
-  return `<p class="dialog-lead">CBC presence alone does not establish a vulnerability. Modernise transport, retain TDE and assess the construction and threat.</p>
+  return `<p class="dialog-lead">Keep TDE enabled. Check and improve each SQL connection. Follow the steps below and keep proof that the changes work. The cited public UK guidance does not require the removal of CBC from every SQL feature.</p>
       <div class="reading-actions"><button class="tool" id="print-guide">Print / save PDF</button><a class="text-button" href="https://github.com/lestermarch/sql-cbc-avoidance" target="_blank" rel="noopener noreferrer">View repository &#8599;</a></div>
-      ${chapters.map(item => `<section class="reading-chapter"><p class="eyebrow">${escapeHtml(item.eyebrow)}</p><h3>${escapeHtml(item.label)}</h3>${item.scenes.map(step => `<article><h4>${escapeHtml(step.title)}</h4><p><strong>${escapeHtml(step.summary)}</strong></p><p>${escapeHtml(step.detail)}</p><p class="reading-takeaway">${escapeHtml(step.takeaway)}</p><p class="inline-sources">Sources: ${step.sources.map(id => `<a href="${sources[id].url}" target="_blank" rel="noopener noreferrer">${escapeHtml(sources[id].title)}</a>`).join(' &middot; ')}</p></article>`).join('')}</section>`).join('')}
+      ${chapters.map(item => `<section class="reading-chapter"><p class="eyebrow">${escapeHtml(item.eyebrow)}</p><h3>${escapeHtml(item.label)}</h3>${item.scenes.map(step => `<article><h4>${escapeHtml(step.title)}</h4><p><strong>${escapeHtml(step.summary)}</strong></p><p>${escapeHtml(step.detail)}</p>${renderActions(step, { inGuide: true })}<p class="reading-takeaway">${escapeHtml(step.takeaway)}</p><p class="inline-sources">Sources: ${step.sources.map(id => `<a href="${sources[id].url}" target="_blank" rel="noopener noreferrer">${escapeHtml(sources[id].title)}</a>`).join(' &middot; ')}</p></article>`).join('')}</section>`).join('')}
       <section class="reading-chapter"><h3>Primary-source library</h3>${sourceList(Object.keys(sources))}</section>
-      <p class="dialog-note">Independent educational guidance, not an official Microsoft or NCSC publication, a compliance certification, or legal advice. Checked ${reviewed}; verify current product capabilities and the exact policy applicable to your organisation. No claim is made that any SQL deployment has been tested for exploitable vulnerabilities.</p>`;
+      <p class="dialog-note">This independent guide is not an official Microsoft or NCSC publication, a compliance certificate or legal advice. Sources checked ${reviewed}. Check the instructions for your product and test changes before production. This guide has not assessed your SQL service for vulnerabilities.</p>`;
 }
 
 function openDialog(kind) {
   const { chapter, scene } = items[position];
   if (kind === 'sources') {
     $('dialog-title').textContent = 'Sources for this step';
-    $('dialog-content').innerHTML = `<p class="dialog-lead">${escapeHtml(chapter.label)} / ${escapeHtml(scene.title)}</p>${sourceList(scene.sources)}<p class="dialog-note">Public sources checked ${reviewed}. These links support the explanation; they do not certify a particular deployment or replace a product-specific security assessment.</p>`;
+    $('dialog-content').innerHTML = `<p class="dialog-lead">${escapeHtml(chapter.label)} / ${escapeHtml(scene.title)}</p>${sourceList(scene.sources)}<p class="dialog-note">Sources checked ${reviewed}. Use the linked instructions for your product. These sources do not certify your deployment; keep your own settings and test results.</p>`;
   } else {
     $('dialog-title').textContent = 'The complete guidance';
     $('dialog-content').innerHTML = guideMarkup();
@@ -168,7 +164,7 @@ document.addEventListener('fullscreenchange', () => {
 document.addEventListener('keydown', event => {
   if ($('reading-dialog').open || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-  if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, a')) return;
+  if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, a, summary')) return;
   if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
     event.preventDefault();
     navigate(movePosition(position, 1, items.length));
@@ -196,7 +192,7 @@ window.addEventListener('popstate', () => {
   render();
 });
 window.addEventListener('beforeprint', () => {
-  $('print-view').innerHTML = `<h1>SQL &amp; CBC</h1><p>Context before conclusions. Guidance checked ${reviewed}.</p>${guideMarkup()}`;
+  $('print-view').innerHTML = `<h1>SQL &amp; CBC</h1><p>Your SQL encryption action plan. Sources checked ${reviewed}.</p>${guideMarkup()}`;
 });
 window.addEventListener('afterprint', () => $('print-view').replaceChildren());
 
