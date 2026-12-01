@@ -8,8 +8,6 @@ const preferences = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* Preferences are optional. */ } }
 };
-const themeQuery = new URLSearchParams(location.search).get('clawpilotTheme');
-const colorPreference = matchMedia('(prefers-color-scheme: dark)');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let reducedMotion = preferences.get('sql-cbc-motion') === null
   ? motionPreference.matches : preferences.get('sql-cbc-motion') === 'reduce';
@@ -20,14 +18,6 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
-}
-
-function syncTheme(theme) {
-  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-  const dark = document.documentElement.dataset.theme === 'dark';
-  $('theme-button').innerHTML = icon(dark ? 'sun' : 'moon');
-  $('theme-button').setAttribute('aria-label', dark ? 'Use light mode' : 'Use dark mode');
-  $('theme-button').title = dark ? 'Use light mode' : 'Use dark mode';
 }
 
 function syncMotion() {
@@ -148,18 +138,10 @@ $('reading-dialog').addEventListener('click', event => {
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) $('reading-dialog').close();
   }
 });
-$('theme-button').addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  preferences.set('sql-cbc-theme', theme);
-  syncTheme(theme);
-});
 $('motion-button').addEventListener('click', () => {
   reducedMotion = !reducedMotion;
   preferences.set('sql-cbc-motion', reducedMotion ? 'reduce' : 'full');
   syncMotion();
-});
-colorPreference.addEventListener('change', event => {
-  if (!themeQuery && !preferences.get('sql-cbc-theme')) syncTheme(event.matches ? 'dark' : 'light');
 });
 motionPreference.addEventListener('change', event => {
   if (preferences.get('sql-cbc-motion') === null) {
@@ -218,6 +200,5 @@ window.addEventListener('beforeprint', () => {
 });
 window.addEventListener('afterprint', () => $('print-view').replaceChildren());
 
-syncTheme(themeQuery || preferences.get('sql-cbc-theme') || (colorPreference.matches ? 'dark' : 'light'));
 syncMotion();
 navigate(position, { replace: true });

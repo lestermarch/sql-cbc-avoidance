@@ -23,7 +23,8 @@ Open `http://127.0.0.1:4178`. `npm run dev` serves the built `dist` directory; r
 - Next/previous buttons, Space, arrow keys and Page Up/Page Down navigate 20 steps across six chapters.
 - Home restarts; End opens the last step; F toggles fullscreen where supported.
 - Chapter buttons and explanation cards jump directly to a topic. URL fragments preserve deep links and browser history.
-- Theme and motion controls persist locally. System preferences are respected until overridden. `?clawpilotTheme=light` or `?clawpilotTheme=dark` selects the initial theme.
+- Light-only white-and-blue theme matching Visual Microsoft IQ, with soft cyan, teal and lavender accents. System dark mode, previously saved dark preferences and legacy theme query parameters do not change the palette.
+- The motion control persists locally and respects the system reduced-motion preference until overridden.
 - **Read guide** opens the complete text and source library, with print/save-PDF support. **Sources for this step** opens the relevant primary sources.
 
 ## Content and assurance
