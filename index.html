@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+        const theme =
+          param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Understand CBC encryption in SQL Server and Azure SQL. An interactive, animated guide to TLS, TDE, Always Encrypted, practical mitigations and UK government guidance.">
+    <meta name="theme-color" content="#f7f4ef">
+    <meta property="og:title" content="SQL & CBC - Context before conclusions">
+    <meta property="og:description" content="One mode. Different layers. Very different risks. A visual guide to SQL encryption and the controls that matter.">
+    <meta property="og:type" content="website">
+    <title>SQL &amp; CBC - Context before conclusions</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to guidance</a>
+    <div class="app">
+      <header class="header">
+        <a class="brand" href="#answer/context" aria-label="SQL and CBC, back to the beginning">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>SQL <span class="brand-amp">&amp;</span> <strong>CBC</strong></span>
+        </a>
+        <nav class="chapter-nav" aria-label="Guidance chapters" id="chapter-nav"></nav>
+        <div class="tools" aria-label="Presentation controls">
+          <button class="tool" id="guide-button">Read guide</button>
+          <button class="tool icon-tool" id="theme-button" aria-label="Use dark mode"></button>
+          <button class="tool icon-tool" id="motion-button" aria-label="Reduce motion" aria-pressed="false"></button>
+          <button class="tool icon-tool fullscreen-tool" id="fullscreen-button" aria-label="Enter fullscreen"></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="chapter-title">
+          <div>
+            <p class="eyebrow" id="chapter-eyebrow"></p>
+            <h1 id="chapter-title"></h1>
+          </div>
+          <p class="hero-strapline" id="chapter-strapline"></p>
+        </section>
+        <div class="stage">
+          <figure class="visual" id="visual" aria-labelledby="visual-caption">
+            <div class="diagram" id="diagram" aria-hidden="true"></div>
+            <figcaption id="visual-caption"></figcaption>
+          </figure>
+          <section class="explanations" aria-labelledby="steps-heading">
+            <div class="section-label"><h2 id="steps-heading"></h2><span id="chapter-count"></span></div>
+            <div class="step-list" id="step-list"></div>
+            <p class="takeaway" id="takeaway"></p>
+            <div class="evidence-row">
+              <button class="text-button" id="sources-button">Sources for this step <span aria-hidden="true">&#8599;</span></button>
+              <span>Primary sources. Not a scanner score.</span>
+            </div>
+          </section>
+        </div>
+        <p class="scope-note">SQL Server &#183; Azure SQL Database &#183; Azure SQL Managed Instance <span>Public guidance checked 1 December 2026. Features and enforcement vary by product, version and client.</span></p>
+      </main>
+      <footer class="footer">
+        <div class="footer-context">
+          <p class="position"><span id="footer-chapter"></span><span id="local-position"></span><span class="pace">AT YOUR PACE</span></p>
+          <p class="footer-title" id="footer-title"></p>
+          <p class="keyboard-hint">Space / &#8594; next <span>&#183;</span> &#8592; previous <span>&#183;</span> F fullscreen <span>&#183;</span> Home restart</p>
+        </div>
+        <div class="footer-actions">
+          <span class="total-position" id="total-position"></span>
+          <button class="previous" id="previous-button" aria-label="Previous step"><span aria-hidden="true">&#8592;</span><span class="previous-label">Previous</span></button>
+          <button class="next" id="next-button"><span>Next</span><span aria-hidden="true">&#8594;</span></button>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Guidance progress" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="progress"><span></span></div>
+      </footer>
+    </div>
+    <dialog id="reading-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header"><div><p class="eyebrow">EVIDENCE, NOT ASSUMPTIONS</p><h2 id="dialog-title">The guidance</h2></div><button class="tool" id="close-dialog" autofocus>Close <span aria-hidden="true">&#215;</span></button></div>
+      <div class="dialog-content" id="dialog-content"></div>
+    </dialog>
+    <div id="print-view"></div>
+    <div class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></div>
+    <noscript><div class="noscript"><h1>SQL &amp; CBC</h1><p>This interactive guide needs JavaScript. CBC presence alone does not establish a vulnerability. Prefer modern TLS, retain TDE, and assess the encryption construction and threat model.</p><p>Read the primary sources: <a href="https://learn.microsoft.com/azure/azure-sql/database/transparent-data-encryption-tde-overview">Microsoft TDE guidance</a>, <a href="https://learn.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-cryptography">Always Encrypted cryptography</a>, and <a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data">NCSC TLS guidance</a>.</p></div></noscript>
+  </body>
+</html>
